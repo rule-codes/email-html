@@ -23,7 +23,7 @@ let package = Package(
             url: "https://github.com/rule-codes/email-standard",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/uuids", branch: "main"),
+        .package(url: "https://github.com/rule-codes/kernel", branch: "main", traits: [.defaults, "RFC9562"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4122", branch: "main"),
         .package(url: "https://github.com/rule-codes/emailaddress-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1123", branch: "main"),
@@ -78,7 +78,7 @@ let package = Package(
                 .product(name: "Email Standard", package: "email-standard"),
                 .product(name: "RFC 4122", package: "ietf-rfc-4122"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "UUIDs", package: "uuids"),
+                .product(name: "UUIDs", package: "kernel"),
                 .product(name: "Binary", package: "binary"),
             ]
         ),
