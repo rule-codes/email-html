@@ -1,4 +1,4 @@
-import EmailAddress_Standard
+import Email
 import Testing
 
 @testable import Email_HTML

@@ -1,5 +1,5 @@
 import Binary
-public import Email_Standard
+public import Email
 public import RFC_4122
 public import RFC_5322
 import UUIDs

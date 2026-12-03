@@ -1,5 +1,5 @@
 #if EmailHTMLRendering
-    public import Email_Standard
+    public import Email
     public import HTML
     public import HTML_CSS
 

@@ -1,6 +1,6 @@
 #if EmailHTMLRendering
     public import CSS_Theming
-    public import Email_Standard
+    public import Email
     import HTML
     import HTML_CSS
 

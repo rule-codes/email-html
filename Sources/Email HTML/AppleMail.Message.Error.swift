@@ -1,4 +1,4 @@
-public import Email_Standard
+public import Email
 public import UUIDs
 
 extension AppleMail.Message {
