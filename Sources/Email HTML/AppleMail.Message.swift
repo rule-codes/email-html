@@ -8,7 +8,8 @@ extension AppleMail {
 
     public struct Message {
 
-        let message: IETF.RFC.`5322`.Message
+        /// The message as RFC 5322 writes it, with the Apple Mail headers.
+        public let message: IETF.RFC.`5322`.Message
 
         let universalUUID: IETF.RFC.`4122`.UUID
 
@@ -81,11 +82,14 @@ extension AppleMail.Message {
     }
 
     private static func header(_ name: Swift.String, _ value: Swift.String) -> IETF.RFC.`5322`.Header {
-        do {
-            return IETF.RFC.`5322`.Header(
-                name: try IETF.RFC.`5322`.Header.Name(name),
-                value: try IETF.RFC.`5322`.Header.Value(value)
-            )
+        let field: IETF.RFC.`5322`.Header.Name
+        do throws(IETF.RFC.`5322`.Header.Name.Error) {
+            field = try IETF.RFC.`5322`.Header.Name(name)
+        } catch {
+            preconditionFailure("AppleMail: invalid constant header '\(name)': \(error)")
+        }
+        do throws(IETF.RFC.`5322`.Header.Value.Error) {
+            return IETF.RFC.`5322`.Header(name: field, value: try IETF.RFC.`5322`.Header.Value(value))
         } catch {
             preconditionFailure("AppleMail: invalid constant header '\(name)': \(error)")
         }
@@ -100,7 +104,7 @@ extension AppleMail.Message: CustomStringConvertible {
 }
 
 extension AppleMail.Message {
-
+    @available(*, deprecated, renamed: "message")
     public var rfc5322Message: IETF.RFC.`5322`.Message {
         message
     }

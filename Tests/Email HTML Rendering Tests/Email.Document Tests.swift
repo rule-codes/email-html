@@ -15,24 +15,24 @@
 
     extension `Email Tests`.`Document Test` {
 
-        static func render() throws -> String {
-            let document = Email.Document(preheader: "Verify your email address") {
+        static func render() throws(WHATWG.HTML.Context.Configuration.Error) -> String {
+            let document = Email.HTML.Document(preheader: "Verify your email address") {
                 tr {
                     td {
-                        Email.VStack(alignment: .start) {
-                            Email.Header(3) { "Verify your email address" }
+                        Email.HTML.Stack(alignment: .start) {
+                            Email.HTML.Header(3) { "Verify your email address" }
 
-                            Email.Paragraph { "Please confirm this is your email address." }
+                            Email.HTML.Paragraph { "Please confirm this is your email address." }
                                 .padding(bottom: .extraSmall)
                                 .font(.body)
 
-                            Email.Link(href: .init(value: "https://example.com/verify")) {
+                            Email.HTML.Link(href: .init(value: "https://example.com/verify")) {
                                 "Verify email address"
                             }
                             .color(.text.primary.reverse())
                             .padding(bottom: .medium)
 
-                            Email.Paragraph(.small) { "This link expires in 24 hours." }
+                            Email.HTML.Paragraph(.small) { "This link expires in 24 hours." }
                                 .font(.footnote)
                                 .color(.text.secondary)
                         }
@@ -40,7 +40,7 @@
                     }
                 }
             }
-            .backgroundColor(.background.primary.reverse())
+            .background(.background.primary.reverse())
 
             return try String(document, configuration: .email)
         }
