@@ -12,7 +12,7 @@
             case large
             case extraLarge
 
-            public var length: W3C_CSS_Values.LengthPercentage {
+            public var length: W3C.CSS.LengthPercentage {
                 switch self {
                 case .extraSmall: .rem(0.5)
                 case .small: .rem(0.75)
