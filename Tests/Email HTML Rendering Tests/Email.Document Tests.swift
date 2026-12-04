@@ -104,5 +104,12 @@
 
             #expect(html.contains("!important"))
         }
+
+        @Test
+        func `a header takes its level as any integer, held to 1 through 6, and 3 when none is given`() {
+            #expect(Email.HTML.Header { "a" }.level == 3)
+            #expect(Email.HTML.Header(UInt8(9)) { "a" }.level == 6)
+            #expect(Email.HTML.Header(-2) { "a" }.level == 1)
+        }
     }
 #endif

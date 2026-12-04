@@ -14,7 +14,7 @@
             var _paddingBottom: Email.HTML.Spacing?
 
             public init(
-                _ level: some BinaryInteger = 3,
+                _ level: some BinaryInteger,
                 @HTML::HTML.Builder content: () -> Content
             ) {
                 self.level = Swift.min(Swift.max(Int(clamping: level), 1), 6)
@@ -24,6 +24,10 @@
     }
 
     extension Email.HTML.Header {
+        public init(@HTML::HTML.Builder content: () -> Content) {
+            self.init(3, content: content)
+        }
+
         public func color(_ color: DarkModeColor) -> Self {
             var copy = self
             copy._color = color
