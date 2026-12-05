@@ -1,8 +1,8 @@
 import Binary
 public import Email
-public import RFC_4122
-public import RFC_5322
-import UUIDs
+public import IETF_RFC_4122
+public import IETF_RFC_5322
+import Kernel_UUID
 
 extension AppleMail {
 

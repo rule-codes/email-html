@@ -44,7 +44,7 @@
         }
 
         public var body: some HTML::HTML.View {
-            p { content }
+            HTML.p { content }
                 .css
                 .font(_font ?? size.font)
                 .color(_color ?? .text.primary)

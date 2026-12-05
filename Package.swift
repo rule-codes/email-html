@@ -42,9 +42,9 @@ let package = Package(
             name: "Email HTML",
             dependencies: [
                 .product(name: "Email", package: "email"),
-                .product(name: "RFC 4122", package: "ietf-rfc-4122"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "UUIDs", package: "kernel"),
+                .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "Kernel UUID", package: "kernel"),
                 .product(name: "Binary", package: "binary"),
             ]
         ),
@@ -55,7 +55,7 @@ let package = Package(
                 .product(name: "Email", package: "email"),
                 .product(name: "HTML", package: "html"),
                 .product(name: "HTML CSS", package: "html"),
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "CSS Theming", package: "css"),
             ]
         ),
@@ -64,8 +64,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Email HTML"),
                 .product(name: "Email", package: "email"),
-                .product(name: "RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
+                .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
             ]
         ),
         .testTarget(

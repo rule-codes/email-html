@@ -1,6 +1,6 @@
 import Email
-import RFC_1123
-import RFC_6531
+import IETF_RFC_1123
+import IETF_RFC_6531
 
 /// Why a test address could not be made from its parts.
 enum Fixture: Swift.Error {

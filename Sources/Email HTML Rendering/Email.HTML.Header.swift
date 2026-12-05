@@ -2,8 +2,8 @@
     public import Email
     public import Email_HTML
     public import HTML
-    public import HTML_CSS
-    @_spi(DynamicHTML) import HTML_Rendering_Core
+    import HTML_CSS
+    import HTML_Render
 
     extension Email.HTML {
         public struct Header<Content: HTML::HTML.View>: HTML::HTML.View {
@@ -41,7 +41,7 @@
         }
 
         public var body: some HTML::HTML.View {
-            tag("h\(level)") { content }
+            HTML::HTML.Tag.Element(tag: "h\(level)") { content }
                 .css
                 .color(_color ?? .text.primary)
                 .padding(bottom: _paddingBottom?.length)

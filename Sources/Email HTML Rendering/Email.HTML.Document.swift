@@ -2,7 +2,7 @@
     public import Email
     public import Email_HTML
     public import HTML
-    public import HTML_CSS
+    import HTML_CSS
 
     extension Email.HTML {
         public struct Document<Content: HTML::HTML.View>: HTML::HTML.Document.`Protocol` {
@@ -35,8 +35,8 @@
 
         public var head: some HTML::HTML.View {
             HTML::HTML.Group {
-                meta(charset: .utf8)
-                meta(
+                HTML.meta(charset: .utf8)
+                HTML.meta(
                     name: .viewport,
                     content: "width=device-width, initial-scale=1.0, viewport-fit=cover"
                 )
@@ -47,7 +47,7 @@
         public var body: some HTML::HTML.View {
             HTML::HTML.Group {
 
-                span { HTML::HTML.Text(preheader) }
+                HTML.span { HTML::HTML.Text(preheader) }
                     .css
                     .inlineStyle("display", "none")
                     .inlineStyle("opacity", "0")
@@ -59,7 +59,7 @@
                     .inlineStyle("overflow", "hidden")
                     .inlineStyle("mso-hide", "all")
 
-                table { content }
+                HTML.table { content }
                     .attribute("role", "presentation")
                     .attribute("width", "100%")
                     .attribute("align", "center")

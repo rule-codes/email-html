@@ -17,8 +17,8 @@
 
         static func render() throws(WHATWG.HTML.Context.Configuration.Error) -> String {
             let document = Email.HTML.Document(preheader: "Verify your email address") {
-                tr {
-                    td {
+                HTML.tr {
+                    HTML.td {
                         Email.HTML.Stack(alignment: .start) {
                             Email.HTML.Header(3) { "Verify your email address" }
 

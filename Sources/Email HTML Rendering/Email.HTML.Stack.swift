@@ -36,7 +36,7 @@
         }
 
         public var body: some HTML::HTML.View {
-            div { content }
+            HTML.div { content }
                 .css
                 .padding(
                     vertical: _paddingVertical?.length,

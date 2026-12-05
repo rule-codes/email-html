@@ -2,7 +2,7 @@
     public import Email
     public import Email_HTML
     public import HTML
-    public import HTML_CSS
+    import HTML_CSS
 
     extension Email.HTML {
         public struct Link<Label: HTML::HTML.View>: HTML::HTML.View {
@@ -44,8 +44,8 @@
 
         public var body: some HTML::HTML.View {
 
-            div {
-                a(href: href) { label }
+            HTML.div {
+                HTML.a(href: href) { label }
                     .css
                     .color(_color ?? .text.primary.reverse())
                     .backgroundColor(_background ?? .background.primary.reverse())

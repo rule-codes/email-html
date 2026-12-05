@@ -2,7 +2,7 @@
     public import Email
     public import Email_HTML
     public import HTML
-    public import HTML_CSS
+    import HTML_CSS
 
     extension Email.HTML {
         public enum Spacing: Sendable, Hashable, CaseIterable {
