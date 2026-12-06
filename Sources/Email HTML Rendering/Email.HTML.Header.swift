@@ -10,7 +10,7 @@
             public let level: Int
             public let content: Content
 
-            var _color: DarkModeColor?
+            var _color: CSS.Color?
             var _paddingBottom: Email.HTML.Spacing?
 
             public init(
@@ -28,7 +28,7 @@
             self.init(3, content: content)
         }
 
-        public func color(_ color: DarkModeColor) -> Self {
+        public func color(_ color: CSS.Color) -> Self {
             var copy = self
             copy._color = color
             return copy

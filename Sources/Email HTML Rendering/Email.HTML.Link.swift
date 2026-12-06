@@ -9,8 +9,8 @@
             public let href: HTML::HTML.Href.Attribute?
             public let label: Label
 
-            var _color: DarkModeColor?
-            var _background: DarkModeColor?
+            var _color: CSS.Color?
+            var _background: CSS.Color?
             var _paddingBottom: Email.HTML.Spacing?
 
             public init(
@@ -24,13 +24,13 @@
     }
 
     extension Email.HTML.Link {
-        public func color(_ color: DarkModeColor) -> Self {
+        public func color(_ color: CSS.Color) -> Self {
             var copy = self
             copy._color = color
             return copy
         }
 
-        public func background(_ color: DarkModeColor) -> Self {
+        public func background(_ color: CSS.Color) -> Self {
             var copy = self
             copy._background = color
             return copy

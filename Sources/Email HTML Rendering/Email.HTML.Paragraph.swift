@@ -10,8 +10,8 @@
             public let size: Size
             public let content: Content
 
-            var _font: CSS_Theming::Font?
-            var _color: DarkModeColor?
+            var _font: CSS.Font?
+            var _color: CSS.Color?
             var _paddingBottom: Email.HTML.Spacing?
 
             public init(
@@ -25,13 +25,13 @@
     }
 
     extension Email.HTML.Paragraph {
-        public func font(_ font: CSS_Theming::Font) -> Self {
+        public func font(_ font: CSS.Font) -> Self {
             var copy = self
             copy._font = font
             return copy
         }
 
-        public func color(_ color: DarkModeColor) -> Self {
+        public func color(_ color: CSS.Color) -> Self {
             var copy = self
             copy._color = color
             return copy

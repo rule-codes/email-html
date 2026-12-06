@@ -10,7 +10,7 @@
 
             public let content: Content
 
-            var _background: DarkModeColor?
+            var _background: CSS.Color?
 
             public init(
                 preheader: String = "",
@@ -23,13 +23,13 @@
     }
 
     extension Email.HTML.Document {
-        public func background(_ color: DarkModeColor) -> Self {
+        public func background(_ color: CSS.Color) -> Self {
             var copy = self
             copy._background = color
             return copy
         }
 
-        var fill: DarkModeColor {
+        var fill: CSS.Color {
             _background ?? .background.primary
         }
 

@@ -14,7 +14,7 @@
     }
 
     extension Email.HTML.Paragraph.Size {
-        public var font: CSS_Theming::Font {
+        public var font: CSS.Font {
             switch self {
             case .regular: .body
             case .small: .footnote
