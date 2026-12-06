@@ -1,7 +1,7 @@
 public import Email
 public import Kernel_UUID
 
-extension AppleMail.Message {
+extension Email.HTML.Apple.Message {
 
     public enum Error: Swift.Error {
 

@@ -8,9 +8,9 @@ extension IETF.RFC.`5322`.DateTime {
     static let test = Self(secondsSinceEpoch: 1_234_567_890)
 }
 
-enum `AppleMail.Message Tests` {}
+enum `Email.HTML.Apple.Message Tests` {}
 
-extension `AppleMail.Message Tests` {
+extension `Email.HTML.Apple.Message Tests` {
     @Suite
     struct Test {
         @Suite struct Unit {}
@@ -19,7 +19,7 @@ extension `AppleMail.Message Tests` {
     }
 }
 
-extension `AppleMail.Message Tests`.Test.Unit {
+extension `Email.HTML.Apple.Message Tests`.Test.Unit {
     @Test
     func `message from a simple email carries RFC 5322 and Apple headers`() throws {
         let email = try Email(
@@ -30,7 +30,7 @@ extension `AppleMail.Message Tests`.Test.Unit {
             date: .test
         )
 
-        let message = try AppleMail.Message(from: email)
+        let message = try Email.HTML.Apple.Message(from: email)
         let emlContent = message.description
 
         #expect(emlContent.contains("From: sender@example.com"))
@@ -60,7 +60,7 @@ extension `AppleMail.Message Tests`.Test.Unit {
             date: .test
         )
 
-        let message = try AppleMail.Message(from: email, universalUUID: customUUID)
+        let message = try Email.HTML.Apple.Message(from: email, universalUUID: customUUID)
 
         #expect(
             message.description.contains(
@@ -70,7 +70,7 @@ extension `AppleMail.Message Tests`.Test.Unit {
     }
 }
 
-extension `AppleMail.Message Tests`.Test.`Edge Case` {
+extension `Email.HTML.Apple.Message Tests`.Test.`Edge Case` {
     @Test
     func `blind-carbon-copy recipients never render into the message`() throws {
         let email = try Email(
@@ -82,12 +82,12 @@ extension `AppleMail.Message Tests`.Test.`Edge Case` {
             body: .text("Body")
         )
 
-        let message = try AppleMail.Message(from: email)
+        let message = try Email.HTML.Apple.Message(from: email)
         #expect(!message.description.contains("Bcc:"))
     }
 }
 
-extension `AppleMail.Message Tests`.Test.Integration {
+extension `Email.HTML.Apple.Message Tests`.Test.Integration {
     @Test
     func `HTML content renders with the text-html content type`() throws {
         let email = try Email(
@@ -98,7 +98,7 @@ extension `AppleMail.Message Tests`.Test.Integration {
             date: .test
         )
 
-        let message = try AppleMail.Message(from: email)
+        let message = try Email.HTML.Apple.Message(from: email)
         let emlContent = message.description
 
         #expect(emlContent.contains("Content-Type: text/html"))
@@ -118,7 +118,7 @@ extension `AppleMail.Message Tests`.Test.Integration {
             date: .test
         )
 
-        let message = try AppleMail.Message(from: email)
+        let message = try Email.HTML.Apple.Message(from: email)
         let emlContent = message.description
 
         #expect(emlContent.contains("Content-Type: multipart/alternative"))
@@ -147,7 +147,7 @@ extension `AppleMail.Message Tests`.Test.Integration {
             ]
         )
 
-        let message = try AppleMail.Message(from: email)
+        let message = try Email.HTML.Apple.Message(from: email)
         let emlContent = message.description
 
         #expect(emlContent.contains("To: to1@example.com"))
@@ -170,7 +170,7 @@ extension `AppleMail.Message Tests`.Test.Integration {
             date: .test
         )
 
-        let message = try AppleMail.Message(from: email)
+        let message = try Email.HTML.Apple.Message(from: email)
         let emlContent = message.description
 
         #expect(emlContent.contains("From: "))

@@ -4,7 +4,7 @@ public import IETF_RFC_4122
 public import IETF_RFC_5322
 import Kernel_UUID
 
-extension AppleMail {
+extension Email.HTML.Apple {
 
     public struct Message {
 
@@ -16,7 +16,7 @@ extension AppleMail {
         public init(
             from email: Email,
             universalUUID: IETF.RFC.`4122`.UUID
-        ) throws(AppleMail.Message.Error) {
+        ) throws(Email.HTML.Apple.Message.Error) {
             let base: IETF.RFC.`5322`.Message
             do {
                 base = try IETF.RFC.`5322`.Message(from: email)
@@ -52,7 +52,7 @@ extension AppleMail {
             self.universalUUID = universalUUID
         }
 
-        public init(from email: Email) throws(AppleMail.Message.Error) {
+        public init(from email: Email) throws(Email.HTML.Apple.Message.Error) {
 
             let generate: () throws(Random.Error) -> IETF.RFC.`4122`.UUID = IETF.RFC.`4122`.UUID.v4
             let universalUUID: IETF.RFC.`4122`.UUID
@@ -66,7 +66,7 @@ extension AppleMail {
     }
 }
 
-extension AppleMail.Message {
+extension Email.HTML.Apple.Message {
 
     static let mimeVersion: Swift.String = "1.0 (Mac OS X Mail 16.0 \\(3826.700.71\\))"
 
@@ -96,7 +96,7 @@ extension AppleMail.Message {
     }
 }
 
-extension AppleMail.Message: CustomStringConvertible {
+extension Email.HTML.Apple.Message: CustomStringConvertible {
 
     public var description: Swift.String {
         Swift.String(message)
