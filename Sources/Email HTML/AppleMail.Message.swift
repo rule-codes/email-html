@@ -102,10 +102,3 @@ extension AppleMail.Message: CustomStringConvertible {
         Swift.String(message)
     }
 }
-
-extension AppleMail.Message {
-    @available(*, deprecated, renamed: "message")
-    public var rfc5322Message: IETF.RFC.`5322`.Message {
-        message
-    }
-}

@@ -61,11 +61,4 @@
             .inlineStyle("display", "block")
         }
     }
-
-    extension Email.HTML.Link {
-        @available(*, deprecated, renamed: "background(_:)")
-        public func backgroundColor(_ color: DarkModeColor) -> Self {
-            background(color)
-        }
-    }
 #endif

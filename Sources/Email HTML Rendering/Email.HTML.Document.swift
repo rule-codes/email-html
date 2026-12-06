@@ -101,11 +101,4 @@
             """
         }
     }
-
-    extension Email.HTML.Document {
-        @available(*, deprecated, renamed: "background(_:)")
-        public func backgroundColor(_ color: DarkModeColor) -> Self {
-            background(color)
-        }
-    }
 #endif
