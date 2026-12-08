@@ -1,9 +1,0 @@
-description: HTML rendering for swift-email.
-topics:
-  - compositions
-  - email
-  - html
-readme:
-  family: E
-homepage: "https://rule.codes"
-class: composition
