@@ -1,6 +1,6 @@
 # email-html
 
-Use this package when you write the HTML body of an email as Swift views, or want to save an `Email` as an .eml file that Apple Mail opens as a draft. For the body, start from `Email.HTML.Document` and fill it with `Email.HTML.Stack`, `Email.HTML.Header`, `Email.HTML.Paragraph` and `Email.HTML.Link`. For the file, start from `Email.HTML.Apple.Message`. If you want to compose and send emails, use swift-email.
+Use this package when you write the HTML body of an email as Swift views, or want to save an `Email` as an .eml file that Apple Mail opens as a draft. For the body, start from `Email.HTML.Document` and fill it with `Email.HTML.Stack`, `Email.HTML.Header`, `Email.HTML.Paragraph` and `Email.HTML.Link`. For the file, start from `Email.HTML.Apple.Message`. If you want to compose and send emails, use email.
 
 ## Laws
 
