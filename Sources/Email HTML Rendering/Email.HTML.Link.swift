@@ -5,7 +5,7 @@
     import HTML_CSS
 
     extension Email.HTML {
-        public struct Link<Label: HTML::HTML.View>: HTML::HTML.View {
+        @frozen public struct Link<Label: HTML::HTML.View>: HTML::HTML.View {
             public let href: HTML::HTML.Href.Attribute?
             public let label: Label
 

@@ -5,7 +5,7 @@
     import HTML_CSS
 
     extension Email.HTML {
-        public enum Spacing: Sendable, Hashable, CaseIterable {
+        @frozen public enum Spacing: Sendable, Hashable, CaseIterable {
             case extraSmall
             case small
             case medium

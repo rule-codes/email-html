@@ -6,7 +6,7 @@
     import HTML_CSS
 
     extension Email.HTML.Paragraph {
-        public enum Size: Sendable, Hashable, CaseIterable {
+        @frozen public enum Size: Sendable, Hashable, CaseIterable {
             case regular
 
             case small

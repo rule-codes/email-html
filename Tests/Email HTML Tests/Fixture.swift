@@ -2,7 +2,6 @@ import Email
 import IETF_RFC_1123
 import IETF_RFC_6531
 
-/// Why a test address could not be made from its parts.
 enum Fixture: Swift.Error {
     case localPart(IETF.RFC.`6531`.Mailbox.LocalPart.Error)
     case domain(IETF.RFC.`1123`.Domain.Error)

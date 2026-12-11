@@ -5,7 +5,7 @@
     import HTML_CSS
 
     extension Email.HTML {
-        public struct Document<Content: HTML::HTML.View>: HTML::HTML.Document.`Protocol` {
+        @frozen public struct Document<Content: HTML::HTML.View>: HTML::HTML.Document.`Protocol` {
             public let preheader: String
 
             public let content: Content

@@ -6,7 +6,7 @@
     import HTML_Render
 
     extension Email.HTML {
-        public struct Header<Content: HTML::HTML.View>: HTML::HTML.View {
+        @frozen public struct Header<Content: HTML::HTML.View>: HTML::HTML.View {
             public let level: Int
             public let content: Content
 

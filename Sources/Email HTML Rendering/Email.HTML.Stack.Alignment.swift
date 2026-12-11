@@ -5,7 +5,7 @@
     import HTML_CSS
 
     extension Email.HTML.Stack {
-        public enum Alignment: Sendable, Hashable, CaseIterable {
+        @frozen public enum Alignment: Sendable, Hashable, CaseIterable {
             case start
             case center
             case end

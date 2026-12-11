@@ -6,9 +6,8 @@ import Kernel_UUID
 
 extension Email.HTML.Apple {
 
-    public struct Message {
+    @frozen public struct Message {
 
-        /// The message as RFC 5322 writes it, with the Apple Mail headers.
         public let message: IETF.RFC.`5322`.Message
 
         let universalUUID: IETF.RFC.`4122`.UUID

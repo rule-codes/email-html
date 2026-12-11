@@ -3,7 +3,7 @@ public import Kernel_UUID
 
 extension Email.HTML.Apple.Message {
 
-    public enum Error: Swift.Error {
+    @frozen public enum Error: Swift.Error {
 
         case conversion(Email.Conversion.Error)
 

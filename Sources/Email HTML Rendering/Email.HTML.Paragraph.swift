@@ -6,7 +6,7 @@
     import HTML_CSS
 
     extension Email.HTML {
-        public struct Paragraph<Content: HTML::HTML.View>: HTML::HTML.View {
+        @frozen public struct Paragraph<Content: HTML::HTML.View>: HTML::HTML.View {
             public let size: Size
             public let content: Content
 

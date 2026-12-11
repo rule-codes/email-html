@@ -5,9 +5,7 @@
     import HTML_CSS
 
     extension Email.HTML {
-        /// Blocks one above the other: a block, not a flex container, whose alignment sets the text alignment of
-        /// its content.
-        public struct Stack<Content: HTML::HTML.View>: HTML::HTML.View {
+        @frozen public struct Stack<Content: HTML::HTML.View>: HTML::HTML.View {
             public let alignment: Alignment
             public let content: Content
 
