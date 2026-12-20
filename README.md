@@ -4,7 +4,7 @@ Use this package when you write the HTML body of an email as Swift views, or wan
 
 ## Laws
 
-- `Email.HTML.Apple.Message` is the email as an RFC 5322 message with six Apple Mail headers appended after the email's own headers, and an Apple Mail `MIME-Version` value. Its `description` is the .eml text, with CRLF line endings.
+- `Email.HTML.Apple.Message` is the email as an RFC 5322 message with six Apple Mail headers appended after the email's own headers, and its `MIME-Version` field given the Apple Mail comment, as in `1.0 (Mac OS X Mail 16.0 \(3826.700.71\))`. Its `description` is the .eml text, with CRLF line endings.
 - Bcc recipients never appear in an `Email.HTML.Apple.Message`.
 - Without a `universalUUID`, each `Email.HTML.Apple.Message` gets a fresh random version 4 UUID in its `X-Universally-Unique-Identifier` header.
 - `Email.HTML.Document` puts the preheader first in the body as hidden text, so mail clients show it in the inbox preview but not in the message. The content goes inside a full-width table with role presentation, so your content must be table rows.

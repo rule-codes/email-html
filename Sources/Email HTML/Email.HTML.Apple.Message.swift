@@ -1,5 +1,6 @@
 import Binary
 public import Email
+import IETF_RFC_2045
 public import IETF_RFC_4122
 public import IETF_RFC_5322
 import Kernel_UUID
@@ -24,6 +25,17 @@ extension Email.HTML.Apple {
             }
 
             var headers = base.additionalHeaders
+            let version: IETF.RFC.`5322`.Header
+            do throws(IETF.RFC.`5322`.Header.Value.Error) {
+                version = try IETF.RFC.`5322`.Header(Self.mimeVersion)
+            } catch {
+                throw .conversion(.header(error))
+            }
+            if let index = headers.firstIndex(where: { $0.name == .mimeVersion }) {
+                headers[index] = version
+            } else {
+                headers.insert(version, at: 0)
+            }
             for header in Self.headers(universalUUID: universalUUID) {
                 headers.append(header)
             }
@@ -40,8 +52,7 @@ extension Email.HTML.Apple {
                     subject: base.subject,
                     messageId: base.messageId,
                     body: base.body,
-                    additionalHeaders: headers,
-                    mimeVersion: Self.mimeVersion
+                    additionalHeaders: headers
                 )
             } catch {
                 throw .conversion(.message(error))
@@ -67,7 +78,13 @@ extension Email.HTML.Apple {
 
 extension Email.HTML.Apple.Message {
 
-    static let mimeVersion: Swift.String = "1.0 (Mac OS X Mail 16.0 \\(3826.700.71\\))"
+    static let mimeVersion: IETF.RFC.`2045`.MIMEVersion = {
+        do throws(IETF.RFC.`2045`.MIMEVersion.Error) {
+            return try IETF.RFC.`2045`.MIMEVersion(major: 1, minor: 0, comment: #"Mac OS X Mail 16.0 \(3826.700.71\)"#)
+        } catch {
+            preconditionFailure("AppleMail: invalid constant MIME-Version comment: \(error)")
+        }
+    }()
 
     static func headers(universalUUID: IETF.RFC.`4122`.UUID) -> [IETF.RFC.`5322`.Header] {
         [
