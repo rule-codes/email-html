@@ -15,7 +15,7 @@
 
     extension `Email Tests`.`Document Test` {
 
-        static func render() throws(WHATWG.HTML.Context.Configuration.Error) -> String {
+        static func render() throws(WHATWG.HTML.Render.Configuration.Error) -> String {
             let document = Email.HTML.Document(preheader: "Verify your email address") {
                 HTML.tr {
                     HTML.td {
