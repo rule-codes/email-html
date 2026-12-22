@@ -3,7 +3,7 @@
     public import Email_HTML
     public import HTML
     import HTML_CSS
-    import HTML_Render
+    import WHATWG_HTML_Render
 
     extension Email.HTML {
         @frozen public struct Header<Content: HTML::HTML.View>: HTML::HTML.View {
