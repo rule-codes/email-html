@@ -1,14 +1,50 @@
 # email-html
 
-Use this package when you write the HTML body of an email as Swift views, or want to save an `Email` as an .eml file that Apple Mail opens as a draft. For the body, start from `Email.HTML.Document` and fill it with `Email.HTML.Stack`, `Email.HTML.Header`, `Email.HTML.Paragraph` and `Email.HTML.Link`. For the file, start from `Email.HTML.Apple.Message`. If you want to compose and send emails, use email.
+Use this package when you write the HTML body of an email as Swift views, or want to save an Email as an .eml file that Apple Mail opens as a draft.
 
-## Laws
+Class: composition.
 
-- `Email.HTML.Apple.Message` is the email as an RFC 5322 message with six Apple Mail headers appended after the email's own headers, and its `MIME-Version` field given the Apple Mail comment, as in `1.0 (Mac OS X Mail 16.0 \(3826.700.71\))`. Its `description` is the .eml text, with CRLF line endings.
-- Bcc recipients never appear in an `Email.HTML.Apple.Message`.
-- Without a `universalUUID`, each `Email.HTML.Apple.Message` gets a fresh random version 4 UUID in its `X-Universally-Unique-Identifier` header.
-- `Email.HTML.Document` puts the preheader first in the body as hidden text, so mail clients show it in the inbox preview but not in the message. The content goes inside a full-width table with role presentation, so your content must be table rows.
-- `Email.HTML.Document` uses the primary background color unless you set one. In dark mode a media query sets the dark variant on the body and every table, cell and div, with `!important`.
-- `Email.HTML.Header` clamps its level to 1 through 6, and sizes each level like a browser's default heading.
-- `Email.HTML.Link` renders as an anchor styled as a button, never as a `<button>`. By default its colors are the primary text and background colors reversed.
-- `Email.HTML.Stack` is a block, not a flex container. Its alignment sets the text alignment of its content.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/email-html", branch: "main")`
+- `.product(name: "Email HTML", package: "email-html")`
+- `.product(name: "Email HTML Rendering", package: "email-html")`
+
+## Products
+
+- `Email HTML` (library)
+- `Email HTML Rendering` (library)
+
+## Traits
+
+- `EmailHTMLRendering`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Email_HTML
+
+- `Email.HTML` (enum)
+- `Email.HTML.Apple` (enum)
+- `Email.HTML.Apple.Message` (struct)
+- `Email.HTML.Apple.Message.Error` (enum)
+
+### Email_HTML_Rendering
+
+- `Email.HTML.Document` (struct)
+- `Email.HTML.Header` (struct)
+- `Email.HTML.Link` (struct)
+- `Email.HTML.Paragraph` (struct)
+- `Email.HTML.Paragraph.Size` (enum)
+- `Email.HTML.Spacing` (enum)
+- `Email.HTML.Stack` (struct)
+- `Email.HTML.Stack.Alignment` (enum)
