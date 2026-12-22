@@ -44,6 +44,10 @@
 
             return try String(document, configuration: .email)
         }
+
+        static func rendered(@HTML::HTML.Builder _ content: () -> some HTML::HTML.View) throws -> String {
+            try String(Email.HTML.Document(content: content), configuration: .email)
+        }
     }
 
     extension `Email Tests`.`Document Test`.Unit {
@@ -122,6 +126,56 @@
             #expect(Email.HTML.Header { "a" }.level == 3)
             #expect(Email.HTML.Header(UInt8(9)) { "a" }.level == 6)
             #expect(Email.HTML.Header(-2) { "a" }.level == 1)
+        }
+
+        @Test
+        func `a paragraph without a font takes the font of its size`() throws {
+            let small = try `Email Tests`.`Document Test`.rendered { Email.HTML.Paragraph(.small) { "a" } }
+            let footnote = try `Email Tests`.`Document Test`.rendered { Email.HTML.Paragraph(.small) { "a" }.font(.footnote) }
+            let body = try `Email Tests`.`Document Test`.rendered { Email.HTML.Paragraph(.small) { "a" }.font(.body) }
+            let regular = try `Email Tests`.`Document Test`.rendered { Email.HTML.Paragraph { "a" } }
+            let regularBody = try `Email Tests`.`Document Test`.rendered { Email.HTML.Paragraph { "a" }.font(.body) }
+
+            #expect(small == footnote)
+            #expect(small != body)
+            #expect(regular == regularBody)
+        }
+
+        @Test
+        func `a header takes the color and the bottom padding it is given`() throws {
+            let plain = try `Email Tests`.`Document Test`.rendered { Email.HTML.Header { "a" } }
+            let changed = try `Email Tests`.`Document Test`.rendered {
+                Email.HTML.Header { "a" }.color(CSS.Color(.hex("123456"))).padding(bottom: .medium)
+            }
+
+            #expect(!plain.contains("#123456") && !plain.contains("padding-bottom"))
+            #expect(changed.contains("#123456") && changed.contains("padding-bottom"))
+        }
+
+        @Test
+        func `a link takes the background it is given and else reverses the text and background colors`() throws {
+            let href = HTML::HTML.Href.Attribute(value: "https://example.com")
+            let plain = try `Email Tests`.`Document Test`.rendered { Email.HTML.Link(href: href) { "a" } }
+            let reversed = try `Email Tests`.`Document Test`.rendered {
+                Email.HTML.Link(href: href) { "a" }.color(.text.primary.reverse()).background(.background.primary.reverse())
+            }
+            let changed = try `Email Tests`.`Document Test`.rendered {
+                Email.HTML.Link(href: href) { "a" }.background(CSS.Color(.hex("123456")))
+            }
+
+            #expect(plain == reversed)
+            #expect(!plain.contains("#123456") && changed.contains("#123456"))
+        }
+
+        @Test
+        func `a document without a background takes the primary background`() throws {
+            let plain = try `Email Tests`.`Document Test`.rendered { HTML.tr { HTML.td { "a" } } }
+            let primary = try String(
+                Email.HTML.Document { HTML.tr { HTML.td { "a" } } }.background(.background.primary),
+                configuration: .email
+            )
+
+            #expect(plain == primary)
         }
     }
 #endif

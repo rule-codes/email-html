@@ -118,3 +118,6 @@ extension Email.HTML.Apple.Message: CustomStringConvertible {
         Swift.String(message)
     }
 }
+
+extension Email.HTML.Apple.Message: Swift.Equatable {}
+extension Email.HTML.Apple.Message: Swift.Hashable {}

@@ -10,3 +10,5 @@ extension Email.HTML.Apple.Message {
         case identifier(Random.Error)
     }
 }
+
+extension Email.HTML.Apple.Message.Error: Swift.Equatable {}
