@@ -40,6 +40,8 @@
                     name: .viewport,
                     content: "width=device-width, initial-scale=1.0, viewport-fit=cover"
                 )
+                HTML.meta(name: "color-scheme", content: .init(value: scheme))
+                HTML.meta(name: "supported-color-schemes", content: .init(value: scheme))
                 HTML::HTML.Style.Element { stylesheet }
             }
         }
@@ -73,6 +75,10 @@
                     .inlineStyle("margin", "0 auto")
                     .inlineStyle("border-collapse", "collapse")
             }
+        }
+
+        var scheme: String {
+            fill.light == fill.dark ? "light" : "light dark"
         }
 
         var stylesheet: String {

@@ -79,6 +79,18 @@
         }
 
         @Test
+        func `names its color schemes, only light when the background has one color`() throws {
+            let both = try `Email Tests`.`Document Test`.render()
+            let light = try String(
+                Email.HTML.Document { HTML.tr { HTML.td { "a" } } }.background(CSS.Color(.hex("fbfbf8"))),
+                configuration: .email
+            )
+
+            #expect(both.contains(#"name="color-scheme" content="light dark""#) || both.contains(#"content="light dark" name="color-scheme""#))
+            #expect(light.contains(#"name="color-scheme" content="light""#) || light.contains(#"content="light" name="color-scheme""#))
+        }
+
+        @Test
         func `wraps content in a presentation-role table`() throws {
             let html = try `Email Tests`.`Document Test`.render()
 
