@@ -42,7 +42,7 @@
                 )
                 HTML.meta(name: "color-scheme", content: .init(value: scheme))
                 HTML.meta(name: "supported-color-schemes", content: .init(value: scheme))
-                HTML::HTML.Style.Element { stylesheet }
+                WHATWG.HTML.Style.Element { stylesheet }
             }
         }
 

@@ -15,7 +15,7 @@
 
     extension `Email Tests`.`Document Test` {
 
-        static func render() throws(WHATWG.HTML.Render.Configuration.Error) -> String {
+        static func render() throws(HTML.Render.Configuration.Error) -> String {
             let document = Email.HTML.Document(preheader: "Verify your email address") {
                 HTML.tr {
                     HTML.td {
@@ -154,7 +154,7 @@
 
         @Test
         func `a link takes the background it is given and else reverses the text and background colors`() throws {
-            let href = HTML::HTML.Href.Attribute(value: "https://example.com")
+            let href = WHATWG.HTML.Href.Attribute(value: "https://example.com")
             let plain = try `Email Tests`.`Document Test`.rendered { Email.HTML.Link(href: href) { "a" } }
             let reversed = try `Email Tests`.`Document Test`.rendered {
                 Email.HTML.Link(href: href) { "a" }.color(.text.primary.reverse()).background(.background.primary.reverse())

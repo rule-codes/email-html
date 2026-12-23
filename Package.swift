@@ -31,7 +31,6 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "CSS")]
         ),
-        .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main", traits: [.trait(name: "Render", condition: .when(traits: ["EmailHTMLRendering"]))]),
         .package(url: "https://github.com/rule-codes/css", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
     ],
@@ -54,7 +53,6 @@ let package = Package(
                 .product(name: "Email", package: "email", condition: .when(traits: ["EmailHTMLRendering"])),
                 .product(name: "HTML", package: "html", condition: .when(traits: ["EmailHTMLRendering"])),
                 .product(name: "HTML CSS", package: "html", condition: .when(traits: ["EmailHTMLRendering"])),
-                .product(name: "WHATWG HTML Render", package: "whatwg-html", condition: .when(traits: ["EmailHTMLRendering"])),
                 .product(name: "CSS Theming", package: "css", condition: .when(traits: ["EmailHTMLRendering"])),
             ]
         ),

@@ -6,7 +6,7 @@
 
     extension Email.HTML {
         @frozen public struct Link<Label: HTML::HTML.View>: HTML::HTML.View {
-            public let href: HTML::HTML.Href.Attribute?
+            public let href: WHATWG.HTML.Href.Attribute?
             public let label: Label
 
             var _color: CSS.Color?
@@ -14,7 +14,7 @@
             var _paddingBottom: Email.HTML.Spacing?
 
             public init(
-                href: HTML::HTML.Href.Attribute?,
+                href: WHATWG.HTML.Href.Attribute?,
                 @HTML::HTML.Builder label: () -> Label
             ) {
                 self.href = href
