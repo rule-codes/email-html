@@ -1,8 +1,8 @@
 import Binary
 public import Email
 import IETF_RFC_2045
-public import IETF_RFC_4122
 public import IETF_RFC_5322
+public import IETF_RFC_9562
 import Kernel_UUID
 
 extension Email.HTML.Apple {
@@ -11,11 +11,11 @@ extension Email.HTML.Apple {
 
         public let message: IETF.RFC.`5322`.Message
 
-        let universalUUID: IETF.RFC.`4122`.UUID
+        let universalUUID: IETF.RFC.`9562`.UUID
 
         public init(
             from email: Email,
-            universalUUID: IETF.RFC.`4122`.UUID
+            universalUUID: IETF.RFC.`9562`.UUID
         ) throws(Email.HTML.Apple.Message.Error) {
             let base: IETF.RFC.`5322`.Message
             do {
@@ -64,8 +64,8 @@ extension Email.HTML.Apple {
 
         public init(from email: Email) throws(Email.HTML.Apple.Message.Error) {
 
-            let generate: () throws(Random.Error) -> IETF.RFC.`4122`.UUID = IETF.RFC.`4122`.UUID.v4
-            let universalUUID: IETF.RFC.`4122`.UUID
+            let generate: () throws(Random.Error) -> IETF.RFC.`9562`.UUID = IETF.RFC.`9562`.UUID.v4
+            let universalUUID: IETF.RFC.`9562`.UUID
             do {
                 universalUUID = try generate()
             } catch {
@@ -86,7 +86,7 @@ extension Email.HTML.Apple.Message {
         }
     }()
 
-    static func headers(universalUUID: IETF.RFC.`4122`.UUID) -> [IETF.RFC.`5322`.Header] {
+    static func headers(universalUUID: IETF.RFC.`9562`.UUID) -> [IETF.RFC.`5322`.Header] {
         [
             Self.header("X-Apple-Base-Url", "x-msg://1/"),
             Self.header("X-Universally-Unique-Identifier", Swift.String(universalUUID)),

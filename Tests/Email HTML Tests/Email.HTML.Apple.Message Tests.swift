@@ -52,7 +52,7 @@ extension `Email.HTML.Apple.Message Tests`.Test.Unit {
 
     @Test
     func `custom universal identifier lands in the Apple header`() throws {
-        let customUUID = try IETF.RFC.`4122`.UUID("12345678-1234-1234-1234-123456789ABC")
+        let customUUID = try IETF.RFC.`9562`.UUID("12345678-1234-1234-1234-123456789ABC")
         let email = try Email(
             to: [try emailAddress(localPart: "recipient", domain: "example.com")],
             from: try emailAddress(localPart: "sender", domain: "example.com"),

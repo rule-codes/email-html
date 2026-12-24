@@ -37,7 +37,7 @@
                 text: "Hello",
                 date: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 1_234_567_890)
             )
-            let identifier = try IETF.RFC.`4122`.UUID("12345678-1234-1234-1234-123456789ABC")
+            let identifier = try IETF.RFC.`9562`.UUID("12345678-1234-1234-1234-123456789ABC")
             Self.record("Email.HTML.Apple.Message.init(from:universalUUID:)", expected: 815) {
                 do { Benchmark.consume(try Email.HTML.Apple.Message(from: email, universalUUID: identifier)) } catch {}
             }
