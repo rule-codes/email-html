@@ -43,16 +43,20 @@ extension Email.HTML.Apple {
             let composed: IETF.RFC.`5322`.Message
             do throws(IETF.RFC.`5322`.Message.Error) {
                 composed = try IETF.RFC.`5322`.Message(
-                    from: base.from,
-                    to: base.to,
-                    cc: base.cc,
-                    bcc: base.bcc,
+                    originator: base.originator,
                     replyTo: base.replyTo,
+                    destination: base.destination,
                     date: base.date,
                     subject: base.subject,
                     messageId: base.messageId,
-                    body: base.body,
-                    additionalHeaders: headers
+                    inReplyTo: base.inReplyTo,
+                    references: base.references,
+                    comments: base.comments,
+                    keywords: base.keywords,
+                    additionalHeaders: headers,
+                    blocks: base.blocks,
+                    bccCopy: base.bccCopy,
+                    body: base.body
                 )
             } catch {
                 throw .conversion(.message(error))
