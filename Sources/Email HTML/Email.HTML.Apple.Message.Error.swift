@@ -12,3 +12,5 @@ extension Email.HTML.Apple.Message {
 }
 
 extension Email.HTML.Apple.Message.Error: Swift.Equatable {}
+
+extension Email.HTML.Apple.Message.Error: Swift.Hashable {}
