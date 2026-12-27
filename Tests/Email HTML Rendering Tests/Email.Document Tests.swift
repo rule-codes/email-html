@@ -107,6 +107,71 @@
 
     extension `Email Tests`.`Document Test`.Integration {
         @Test
+        func `a document is written as one exact text`() throws {
+            let html = try String(
+                Email.HTML.Document(preheader: "Preview") { HTML.tr { HTML.td { "a" } } }.background(CSS.Color(.hex("fbfbf8"))),
+                configuration: .email
+            )
+            #expect(
+                html == """
+                    <!doctype html>
+                    <html>
+                     <head>
+                      <meta charset="utf-8">
+                      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+                      <meta name="color-scheme" content="light">
+                      <meta name="supported-color-schemes" content="light">
+                      <style>body, table, td, div, p, a {
+                        -webkit-text-size-adjust: 100%;
+                        -ms-text-size-adjust: 100%;
+                        margin: 0;
+                        padding: 0;
+                    }
+
+                    body {
+                        width: 100% !important;
+                        background-color: #fbfbf8;
+                    }
+
+                    table {
+                        border-collapse: collapse;
+                    }
+
+                    @media (prefers-color-scheme: dark) {
+                        body, table, td, div {
+                            background-color: #fbfbf8 !important;
+                        }
+                    }</style>
+                      <style>
+                       .mso-hide-0{mso-hide:all !important}
+                       .overflow-1{overflow:hidden !important}
+                       .max-height-2{max-height:0 !important}
+                       .max-width-3{max-width:0 !important}
+                       .height-4{height:0 !important}
+                       .width-5{width:0 !important}
+                       .visibility-6{visibility:hidden !important}
+                       .opacity-7{opacity:0 !important}
+                       .display-8{display:none !important}
+                       .border-collapse-9{border-collapse:collapse !important}
+                       .margin-10{margin:0 auto !important}
+                       .max-width-11{max-width:100% !important}
+                       .width-12{width:100% !important}
+                       .background-color-13{background-color:#fbfbf8 !important}
+                      </style>
+                     </head>
+                     <body><span class="mso-hide-0 overflow-1 max-height-2 max-width-3 height-4 width-5 visibility-6 opacity-7 display-8">Preview</span>
+                      <table class="border-collapse-9 margin-10 max-width-11 width-12 background-color-13" role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" border="0">
+                       <tr>
+                        <td>a</td>
+                       </tr>
+                      </table>
+                     </body>
+                    </html>
+                    """
+            )
+        }
+
+        @Test
         func `renders the call to action as an anchor, not a button`() throws {
             let html = try `Email Tests`.`Document Test`.render()
 
@@ -176,6 +241,38 @@
             )
 
             #expect(plain == primary)
+        }
+
+        @Test
+        func `a header is written at the size of its level`() throws {
+            let sizes = ["2em", "1.5em", "1.17em", "1em", "0.83em", "0.67em"]
+            for (level, size) in zip(1..., sizes) {
+                let html = try `Email Tests`.`Document Test`.rendered { Email.HTML.Header(level) { "a" } }
+                #expect(html.contains("<h\(level)"))
+                #expect(html.contains("font-size:\(size)"))
+            }
+        }
+
+        @Test
+        func `each spacing is written as its length in rem`() throws {
+            let lengths: [(Email.HTML.Spacing, String)] = [
+                (.extraSmall, "0.5rem"), (.small, "0.75rem"), (.medium, "1.5rem"), (.large, "3rem"), (.extraLarge, "6rem"),
+            ]
+            for (spacing, length) in lengths {
+                let html = try `Email Tests`.`Document Test`.rendered { Email.HTML.Paragraph { "a" }.padding(bottom: spacing) }
+                #expect(html.contains("padding-bottom:\(length)"))
+            }
+        }
+
+        @Test
+        func `a stack aligns its text to the side it is given`() throws {
+            let sides: [(Email.HTML.Stack<HTML::HTML.Text>.Alignment, String)] = [(.start, "start"), (.center, "center"), (.end, "end")]
+            for (alignment, side) in sides {
+                let html = try `Email Tests`.`Document Test`.rendered {
+                    Email.HTML.Stack(alignment: alignment) { HTML::HTML.Text("a") }
+                }
+                #expect(html.contains("text-align:\(side)"))
+            }
         }
     }
 #endif

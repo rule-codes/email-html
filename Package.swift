@@ -63,6 +63,7 @@ let package = Package(
                 .product(name: "Email", package: "email"),
                 .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
+                .product(name: "Kernel UUID", package: "kernel"),
             ]
         ),
         .testTarget(

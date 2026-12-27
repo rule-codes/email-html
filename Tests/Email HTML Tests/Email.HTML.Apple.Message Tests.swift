@@ -1,4 +1,6 @@
 import Email
+import IETF_RFC_6531
+import Kernel_UUID
 import Testing
 
 @testable import Email_HTML
@@ -73,6 +75,54 @@ extension `Email.HTML.Apple.Message Tests`.Test.Unit {
 
 extension `Email.HTML.Apple.Message Tests`.Test.`Edge Case` {
     @Test
+    func `a message states one MIME version, that of Apple Mail, also when the email states its own`() throws {
+        let email = try Email(
+            to: [try emailAddress(localPart: "to", domain: "example.com")],
+            from: try emailAddress(localPart: "sender", domain: "example.com"),
+            subject: "Version",
+            text: "Body",
+            date: .test,
+            additionalHeaders: [
+                try IETF.RFC.`5322`.Header("X-Custom-Header: custom-value"),
+                try IETF.RFC.`5322`.Header("MIME-Version: 1.0 (Other)"),
+            ]
+        )
+
+        let text = try Email.HTML.Apple.Message(from: email).description
+        #expect(text.ranges(of: "MIME-Version: ").count == 1)
+        #expect(text.contains("MIME-Version: 1.0 (Mac OS X Mail 16.0 \\(3826.700.71\\))\r\n"))
+        #expect(text.contains("X-Custom-Header: custom-value\r\n"))
+    }
+
+    @Test
+    func `an address that RFC 5322 cannot write refuses the message`() throws {
+        let email = try Email(
+            to: [try emailAddress(localPart: "to", domain: "example.com")],
+            from: try emailAddress(localPart: "jos\u{E9}", domain: "example.com"),
+            subject: "Address",
+            text: "Body",
+            date: .test
+        )
+        #expect(throws: Email.HTML.Apple.Message.Error.conversion(.address(.nonASCIICharacters))) {
+            try Email.HTML.Apple.Message(from: email)
+        }
+    }
+
+    @Test
+    func `a message without random bytes for its identifier is refused with their error`() throws {
+        let email = try Email(
+            to: [try emailAddress(localPart: "to", domain: "example.com")],
+            from: try emailAddress(localPart: "sender", domain: "example.com"),
+            subject: "Identifier",
+            text: "Body",
+            date: .test
+        )
+        #expect(throws: Email.HTML.Apple.Message.Error.identifier(.entropyNotReady)) {
+            try Email.HTML.Apple.Message(from: email) { () throws(Random.Error) in throw .entropyNotReady }
+        }
+    }
+
+    @Test
     func `blind-carbon-copy recipients never render into the message`() throws {
         let email = try Email(
             to: [try emailAddress(localPart: "to", domain: "example.com")],
@@ -89,6 +139,42 @@ extension `Email.HTML.Apple.Message Tests`.Test.`Edge Case` {
 }
 
 extension `Email.HTML.Apple.Message Tests`.Test.Integration {
+    @Test
+    func `a message is written as one exact text`() throws {
+        let email = try Email(
+            to: [try emailAddress(localPart: "recipient", domain: "example.com")],
+            from: try emailAddress(localPart: "sender", domain: "example.com"),
+            subject: "Test",
+            text: "Hello",
+            date: .test,
+            additionalHeaders: [try IETF.RFC.`5322`.Header("Message-ID: <1@example.com>")]
+        )
+        let message = try Email.HTML.Apple.Message(
+            from: email,
+            universalUUID: try IETF.RFC.`9562`.UUID("12345678-1234-1234-1234-123456789abc")
+        )
+
+        let lines = [
+            "From: sender@example.com",
+            "To: recipient@example.com",
+            "Subject: Test",
+            "Date: Fri, 13 Feb 2009 23:31:30 +0000",
+            "Message-ID: <1@example.com>",
+            #"MIME-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.71\))"#,
+            "Content-Type: text/plain; charset=UTF-8",
+            "Content-Transfer-Encoding: 7bit",
+            "X-Apple-Base-Url: x-msg://1/",
+            "X-Universally-Unique-Identifier: 12345678-1234-1234-1234-123456789abc",
+            "X-Apple-Mail-Remote-Attachments: YES",
+            "X-Apple-Windows-Friendly: 1",
+            "X-Apple-Mail-Signature: ",
+            "X-Uniform-Type-Identifier: com.apple.mail-draft",
+            "",
+            "Hello",
+        ]
+        #expect(message.description == lines.joined(separator: "\r\n"))
+    }
+
     @Test
     func `HTML content renders with the text-html content type`() throws {
         let email = try Email(
