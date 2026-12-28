@@ -1,16 +1,16 @@
 [
   {
     "place": "Sources/Email HTML/Email.HTML.Apple.Message.swift Email.HTML.Apple.Message.init unrun",
-    "digest": "8bb73139950a54a7",
+    "digest": "1f4113e22898ddb9",
     "claim": "unreachable",
-    "reason": "Only version() and headers(universalUUID:) of this file can throw in the do block. Each gives Header.Value.init(_:) a constant of printable ASCII without a line break, or the text of a UUID, which is 36 characters of 0-9, a-f and '-'; the initializer refuses only a byte above 0x7F, a control character and a broken fold. The compiler asks for the catch because the signature of the initializer throws.",
+    "reason": "Only version() and append(_:to:) of this file can throw in the do block. Each gives Header.Value.init(_:) a constant of printable ASCII without a line break, or the text of a UUID, which is 36 characters of 0-9, a-f and '-'; the initializer refuses only a byte above 0x7F, a control character and a broken fold. The compiler asks for the catch because the signature of the initializer throws.",
     "writer": 9641
   },
   {
     "place": "Sources/Email HTML/Email.HTML.Apple.Message.swift Email.HTML.Apple.Message.init unrun",
-    "digest": "6a23ad0c9a7c096c",
+    "digest": "a139f6a836341b7e",
     "claim": "unreachable",
-    "reason": "Every argument but additionalHeaders is a field of base, a message that the same initializer has just accepted. additionalHeaders holds what base holds, less its MIME-Version, and the seven headers of version() and headers(universalUUID:) of this file: none has a name that the message states as a field of its own, and each is printable ASCII far below 998 characters. So each check that the initializer makes holds again. The compiler asks for the catch because its signature throws.",
+    "reason": "Every argument but additionalHeaders is a field of base, a message that the same initializer has just accepted. additionalHeaders holds what base holds, less its MIME-Version, and the seven headers of version() and append(_:to:) of this file: none has a name that the message states as a field of its own, and each is printable ASCII far below 998 characters. So each check that the initializer makes holds again. The compiler asks for the catch because its signature throws.",
     "writer": 9641
   }
 ]

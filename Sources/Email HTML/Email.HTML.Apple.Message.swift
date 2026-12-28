@@ -24,11 +24,11 @@ extension Email.HTML.Apple {
                 throw .conversion(error)
             }
 
-            var headers = base.additionalHeaders
-            headers.removeAll { $0.name == .mimeVersion }
+            var headers: IETF.RFC.`5322`.Headers
             do throws(IETF.RFC.`5322`.Header.Value.Error) {
-                headers.insert(try Self.version(), at: headers.startIndex)
-                headers.append(contentsOf: try Self.headers(universalUUID: universalUUID))
+                headers = [try Self.version()]
+                headers.append(contentsOf: base.additionalHeaders.lazy.filter { $0.name != .mimeVersion })
+                try Self.append(universalUUID, to: &headers)
             } catch {
                 throw .conversion(.header(error))
             }
@@ -84,17 +84,16 @@ extension Email.HTML.Apple.Message {
         .init(name: .mimeVersion, value: try .init(#"1.0 (Mac OS X Mail 16.0 \(3826.700.71\))"#))
     }
 
-    static func headers(
-        universalUUID: IETF.RFC.`9562`.UUID
-    ) throws(IETF.RFC.`5322`.Header.Value.Error) -> [IETF.RFC.`5322`.Header] {
-        [
-            .init(name: .xAppleBaseUrl, value: try .init("x-msg://1/")),
-            .init(name: .xUniversallyUniqueIdentifier, value: try .init(Swift.String(universalUUID))),
-            .init(name: .xAppleMailRemoteAttachments, value: try .init("YES")),
-            .init(name: .xAppleWindowsFriendly, value: 1),
-            .init(name: .xAppleMailSignature, value: try .init("")),
-            .init(name: .xUniformTypeIdentifier, value: try .init("com.apple.mail-draft")),
-        ]
+    static func append(
+        _ universalUUID: IETF.RFC.`9562`.UUID,
+        to headers: inout IETF.RFC.`5322`.Headers
+    ) throws(IETF.RFC.`5322`.Header.Value.Error) {
+        headers.append(.init(name: .xAppleBaseUrl, value: try .init("x-msg://1/")))
+        headers.append(.init(name: .xUniversallyUniqueIdentifier, value: try .init(Swift.String(universalUUID))))
+        headers.append(.init(name: .xAppleMailRemoteAttachments, value: try .init("YES")))
+        headers.append(.init(name: .xAppleWindowsFriendly, value: 1))
+        headers.append(.init(name: .xAppleMailSignature, value: try .init("")))
+        headers.append(.init(name: .xUniformTypeIdentifier, value: try .init("com.apple.mail-draft")))
     }
 }
 
