@@ -24,10 +24,10 @@ extension Email.HTML.Apple {
                 throw .conversion(error)
             }
 
-            var headers: IETF.RFC.`5322`.Headers
+            var headers = base.additionalHeaders
+            headers.removeAll { $0.name == .mimeVersion }
             do throws(IETF.RFC.`5322`.Header.Value.Error) {
-                headers = [try Self.version()]
-                headers.append(contentsOf: base.additionalHeaders.lazy.filter { $0.name != .mimeVersion })
+                headers.insert(try Self.version(), at: headers.startIndex)
                 headers.append(contentsOf: try Self.headers(universalUUID: universalUUID))
             } catch {
                 throw .conversion(.header(error))
